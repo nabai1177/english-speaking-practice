@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102d2b" />
+    <meta name="description" content="一个轻量、免费的英语口语练习工具。选择话题，大声回答，再用简单反馈复盘。" />
+    <title>SpeakMate — 英语口语练习</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="SpeakMate 首页">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SpeakMate</span>
+      </a>
+      <span class="top-note">每天开口几分钟</span>
+    </header>
+
+    <main id="main" class="layout">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">SMALL STEPS, SPOKEN ENGLISH</p>
+        <h1 id="page-title">把英语，<span>说出来。</span></h1>
+        <p class="intro-copy">选一个熟悉的话题，用自己的方式回答。这里没有标准答案，只有一次比一次更自在的练习。</p>
+      </section>
+
+      <section class="practice-card" aria-labelledby="practice-title">
+        <div class="card-head">
+          <div>
+            <p class="step-label">YOUR PRACTICE</p>
+            <h2 id="practice-title">今天想聊什么？</h2>
+          </div>
+          <span class="time-chip"><span aria-hidden="true">◷</span> 约 3 分钟</span>
+        </div>
+
+        <div class="control-row">
+          <label class="field-label" for="scenario">练习场景</label>
+          <select id="scenario" class="scenario-select">
+            <option value="daily">日常聊天 · Everyday</option>
+            <option value="work">工作面试 · Work</option>
+            <option value="travel">旅行交流 · Travel</option>
+          </select>
+        </div>
+
+        <div class="prompt-panel">
+          <div class="prompt-meta"><span class="prompt-dot" aria-hidden="true"></span><span id="prompt-category">WARM-UP QUESTION</span></div>
+          <p id="prompt-text" class="prompt-text" lang="en" aria-live="polite"></p>
+          <div class="prompt-actions">
+            <button id="speak-prompt" class="text-button" type="button" aria-label="朗读英语问题">▶ <span>听一听</span></button>
+            <button id="next-prompt" class="text-button" type="button">换个问题 <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+
+        <div class="answer-section">
+          <div class="answer-heading">
+            <label class="field-label" for="answer">你的回答</label>
+            <span class="helper-text">先说出来，再看转写</span>
+          </div>
+          <textarea id="answer" rows="5" lang="en" spellcheck="false" placeholder="按下“开始练习”说英语，也可以直接在这里输入……" aria-describedby="mic-help"></textarea>
+          <p id="mic-help" class="helper-text mic-help">使用浏览器语音识别；若浏览器不支持或不想授权麦克风，也可以直接输入。</p>
+          <div class="button-row">
+            <button id="start-practice" class="primary-button" type="button"><span aria-hidden="true">●</span> 开始练习</button>
+            <button id="stop-practice" class="secondary-button" type="button" disabled>结束录音</button>
+            <button id="clear-answer" class="quiet-button" type="button">清空</button>
+          </div>
+          <p id="voice-status" class="status-line" role="status" aria-live="polite"></p>
+          <p id="interim" class="interim-line" aria-live="polite"></p>
+        </div>
+
+        <div class="review-row">
+          <button id="review-answer" class="review-button" type="button">看看练习反馈 <span aria-hidden="true">→</span></button>
+          <button id="sample-toggle" class="sample-button" type="button" aria-expanded="false" aria-controls="sample-panel">参考表达 <span aria-hidden="true">＋</span></button>
+        </div>
+
+        <div id="sample-panel" class="sample-panel" hidden>
+          <p class="sample-label">SAMPLE ANSWER · 仅供启发</p>
+          <p id="sample-text" class="sample-text" lang="en"></p>
+        </div>
+
+        <section id="feedback" class="feedback-panel" aria-labelledby="feedback-title" hidden>
+          <div class="feedback-topline"><span class="feedback-check" aria-hidden="true">✓</span><span>练习完成</span></div>
+          <h3 id="feedback-title">你的表达小结</h3>
+          <div class="stats-grid">
+            <div class="stat"><strong id="word-count">0</strong><span>词数</span></div>
+            <div class="stat"><strong id="keyword-count">0/0</strong><span>提示词覆盖</span></div>
+            <div class="stat"><strong id="filler-count">0</strong><span>常见填充词</span></div>
+          </div>
+          <p id="feedback-message" class="feedback-message"></p>
+          <p class="feedback-note">这是基于文字的轻量自评，不会判断发音或语法正确性。</p>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>练习记录只留在当前页面。</span>
+        <a href="PRIVACY.md">隐私说明</a>
+      </footer>
+    </main>
+  </body>
+</html>
