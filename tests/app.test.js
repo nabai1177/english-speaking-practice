@@ -132,3 +132,15 @@ test("finance scenario shows a speaking structure and hides it for other topics"
   elements.scenario.dispatch("change");
   assert.equal(elements["speaking-tip"].hidden, true);
 });
+
+test("new script remains usable if an older cached page lacks the speaking tip", async () => {
+  const originalQuerySelector = globalThis.document.querySelector;
+  globalThis.document.querySelector = (selector) => selector === "#speaking-tip" ? null : elements[selector.slice(1)];
+  try {
+    elements.scenario.value = "finance";
+    await assert.doesNotReject(import(`../src/app.js?legacy-page=${Date.now()}`));
+    assert.equal(elements["prompt-category"].textContent, "FINANCE & BUSINESS PARTNERING");
+  } finally {
+    globalThis.document.querySelector = originalQuerySelector;
+  }
+});

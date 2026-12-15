@@ -1,4 +1,4 @@
-import { estimateAnswer, getNextPromptIndex, getPracticeSet } from "./coach.js";
+import { estimateAnswer, getNextPromptIndex, getPracticeSet } from "./coach.js?v=finance-bp-1";
 
 const $ = (selector) => document.querySelector(selector);
 const els = {
@@ -39,8 +39,10 @@ function renderPrompt() {
   const prompt = currentPrompt();
   els.promptCategory.textContent = set.label;
   els.promptText.textContent = prompt.question;
-  els.speakingTip.hidden = !prompt.structure;
-  els.speakingTip.textContent = prompt.structure ? `表达结构：${prompt.structure}` : "";
+  if (els.speakingTip) {
+    els.speakingTip.hidden = !prompt.structure;
+    els.speakingTip.textContent = prompt.structure ? `表达结构：${prompt.structure}` : "";
+  }
   els.sampleText.textContent = prompt.sample;
   els.feedback.hidden = true;
   els.samplePanel.hidden = true;
