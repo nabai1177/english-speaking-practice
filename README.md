@@ -4,6 +4,10 @@
 
 A small, dependency-free browser app for practicing spoken English with topic prompts, optional speech recognition, and simple text-based reflection.
 
+## 公开试玩
+
+打开 [SpeakMate 试玩网页](https://nabai1177.github.io/english-speaking-practice/)，无需注册即可练习。
+
 ## 功能
 
 - 日常聊天、工作面试、旅行交流三类练习场景。

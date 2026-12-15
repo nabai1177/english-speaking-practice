@@ -11,7 +11,7 @@ OpenAI 官方说明：项目面向活跃开源项目的维护者；审核会参�
 ## SpeakMate 当前状态
 
 - GitHub 仓库已公开：[nabai1177/english-speaking-practice](https://github.com/nabai1177/english-speaking-practice)。
-- 项目含 MIT 许可证、贡献指南、独立隐私说明页和 CI；GitHub Pages 已配置为使用 GitHub Actions 自动部署。
+- 项目含 MIT 许可证、贡献指南、独立隐私说明页和 CI；[公开试玩版](https://nabai1177.github.io/english-speaking-practice/)由 GitHub Actions 自动部署。
 - 这是刚发布的早期项目。到目前为止没有可证明的真实用户规模、长期维护活动或生态影响；不能据此声称已具备 meaningful usage、broad adoption 或 clear importance。
 - 公开仓库和可运行的网站是准备工作，不等于已经达到官方看重的采用度或持续维护标准。仍需真实试用、邀请用户自愿反馈、公开处理问题并持续发布，再依据实际证据评估是否申请。
 
@@ -20,7 +20,7 @@ OpenAI 官方说明：项目面向活跃开源项目的维护者；审核会参�
 ## 申请前清单
 
 - [x] 仓库已公开，代码带 MIT License。
-- [ ] 确认 GitHub 个人资料对公众可见。
+- [x] GitHub 个人资料页面对公众可见。
 - [ ] 申请人确认自己确为项目 primary maintainer 或 core maintainer，并保有所需写入权限。
 - [ ] 收集真实用户反馈与实际维护记录；确保每条都可在公开仓库中核验。
 - [ ] 准备与 ChatGPT 账户关联的邮箱、姓名、GitHub 用户名和仓库 URL。
