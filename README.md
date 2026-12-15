@@ -1,6 +1,6 @@
 # SpeakMate — English Speaking Practice
 
-一个轻量、免费的英语口语练习网页：选一个日常、工作或旅行话题，开口回答，再用简单提示复盘。界面提供简体中文说明，练习题和参考表达为英文。
+一个轻量、免费的英语口语练习网页：选一个日常、工作、旅行或财务业务伙伴话题，开口回答，再用简单提示复盘。界面提供简体中文说明，练习题和参考表达为英文。
 
 A small, dependency-free browser app for practicing spoken English with topic prompts, optional speech recognition, and simple text-based reflection.
 
@@ -10,11 +10,13 @@ A small, dependency-free browser app for practicing spoken English with topic pr
 
 ## 功能
 
-- 日常聊天、工作面试、旅行交流三类练习场景。
+- 日常聊天、工作面试、旅行交流和财务业务伙伴（Finance BP）四类练习场景。
+- 财务场景覆盖预算差异、预测挑战、资源配置、管理层汇报、现金流和投资建议，并提供回答结构提示与参考表达。
 - 浏览器支持时，可用语音识别生成文字转写；也可以手动输入。
 - 用浏览器语音合成朗读题目，并查看参考表达。
 - 按词数、提示词覆盖和常见填充词提供轻量反馈；不评判发音或语法。
 - 无账号、无后端、无第三方运行依赖，不上传应用内练习记录。
+- 练习财务场景请使用虚构或脱敏信息，不输入公司、客户或个人机密数据。
 
 ## 本地运行
 

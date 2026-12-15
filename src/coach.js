@@ -58,6 +58,47 @@ export const practiceSets = {
         sample: "I would love to visit a quiet coastal town because I enjoy being near the sea. I would like to try local food and experience the slower pace of life there."
       }
     ]
+  },
+  finance: {
+    label: "FINANCE & BUSINESS PARTNERING",
+    prompts: [
+      {
+        question: "A business unit is 8% over budget this month. How would you explain the variance and agree actions with the business leader?",
+        keywords: ["unfavorable variance", "key driver", "financial impact", "next step"],
+        structure: "先给结论 → 解释 1–2 个驱动因素 → 说明影响 → 提出下一步",
+        sample: "The unfavorable variance is mainly due to contractor costs and higher freight rates. The key driver is a temporary demand spike, which has a financial impact of about 8% against plan. My next step is to validate whether it will continue, update the forecast, and agree a practical action with the team."
+      },
+      {
+        question: "How would you challenge an optimistic revenue forecast while maintaining a constructive relationship with the sales leader?",
+        keywords: ["assumptions", "evidence", "scenario", "leading indicators"],
+        structure: "先对齐目标 → 追问假设与证据 → 对比情景 → 约定跟踪指标",
+        sample: "I would start by aligning on the growth ambition, then ask what evidence supports the key assumptions. We can compare a base case with a downside scenario, quantify the gap, and agree which leading indicators will trigger a forecast update."
+      },
+      {
+        question: "A department head requests permanent headcount above budget. How would you assess the business case and discuss options?",
+        keywords: ["business case", "capacity", "total cost", "trade-off"],
+        structure: "明确业务需求 → 评估收益与风险 → 看全年成本 → 比较可选方案",
+        sample: "First, I would clarify the capacity gap and the outcome the team needs. Then I would compare the total employment cost with the expected benefit, test the assumptions, and discuss alternatives such as phased hiring or temporary support. The decision should reflect the trade-off between delivery risk and cost."
+      },
+      {
+        question: "How would you summarize a monthly P&L for senior leaders and turn the numbers into a decision?",
+        keywords: ["headline", "driver", "outlook", "decision"],
+        structure: "一句话结论 → 关键驱动 → 对全年展望的影响 → 需要的决定",
+        sample: "The headline is that revenue is on plan, but margin is under pressure. The main driver is a less favorable product mix. If the trend continues, it could affect the full-year outlook, so I recommend reviewing pricing and mix actions before the next forecast."
+      },
+      {
+        question: "Profit is stable, but cash flow has weakened. How would you explain the possible drivers to a non-finance stakeholder?",
+        keywords: ["working capital", "receivables", "timing", "cash flow"],
+        structure: "区分利润与现金 → 点出营运资本或时点因素 → 说明影响 → 提出核查动作",
+        sample: "Profit and cash flow can move differently because they reflect different timing. I would first check working capital, especially receivables and inventory, and separate timing effects from a structural change. Then I would quantify the cash impact and agree who will investigate the main drivers."
+      },
+      {
+        question: "How would you evaluate an investment proposal and communicate a clear recommendation?",
+        keywords: ["return", "payback", "sensitivity", "recommendation"],
+        structure: "战略目标 → 回报与回收期 → 敏感性假设 → 建议和条件",
+        sample: "I would connect the proposal to the business objective, then assess the expected return and payback period. I would test the most sensitive assumptions, including volume and implementation timing, and present a recommendation with the key risks and conditions for approval."
+      }
+    ]
   }
 };
 

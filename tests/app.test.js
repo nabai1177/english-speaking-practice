@@ -5,7 +5,7 @@ const ids = [
   "scenario", "prompt-category", "prompt-text", "answer", "start-practice", "stop-practice",
   "clear-answer", "speak-prompt", "next-prompt", "voice-status", "interim", "review-answer",
   "feedback", "word-count", "keyword-count", "filler-count", "feedback-message", "sample-toggle",
-  "sample-panel", "sample-text", "feedback-title"
+  "sample-panel", "sample-text", "feedback-title", "speaking-tip"
 ];
 
 class MockElement {
@@ -118,4 +118,17 @@ test("clear invalidates results and an error keeps its UI until onend", () => {
   failedRecognizer.emitEnd();
   assert.equal(elements["voice-status"].textContent, errorMessage);
   assert.equal(elements["start-practice"].disabled, false);
+});
+
+test("finance scenario shows a speaking structure and hides it for other topics", () => {
+  elements.scenario.value = "finance";
+  elements.scenario.dispatch("change");
+  assert.equal(elements["prompt-category"].textContent, "FINANCE & BUSINESS PARTNERING");
+  assert.equal(elements["speaking-tip"].hidden, false);
+  assert.match(elements["speaking-tip"].textContent, /表达结构/);
+  assert.match(elements["prompt-text"].textContent, /budget|forecast/i);
+
+  elements.scenario.value = "daily";
+  elements.scenario.dispatch("change");
+  assert.equal(elements["speaking-tip"].hidden, true);
 });

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#102d2b" />
-    <meta name="description" content="一个轻量、免费的英语口语练习工具。选择话题，大声回答，再用简单反馈复盘。" />
+    <meta name="description" content="一个轻量、免费的英语口语练习工具，新增财务与业务伙伴场景。选择话题，开口回答，再用简单反馈复盘。" />
     <title>SpeakMate — 英语口语练习</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
@@ -41,12 +41,14 @@
             <option value="daily">日常聊天 · Everyday</option>
             <option value="work">工作面试 · Work</option>
             <option value="travel">旅行交流 · Travel</option>
+            <option value="finance">财务与业务伙伴 · Finance BP</option>
           </select>
         </div>
 
         <div class="prompt-panel">
           <div class="prompt-meta"><span class="prompt-dot" aria-hidden="true"></span><span id="prompt-category">WARM-UP QUESTION</span></div>
           <p id="prompt-text" class="prompt-text" lang="en" aria-live="polite"></p>
+          <p id="speaking-tip" class="speaking-tip" hidden></p>
           <div class="prompt-actions">
             <button id="speak-prompt" class="text-button" type="button" aria-label="朗读英语问题">▶ <span>听一听</span></button>
             <button id="next-prompt" class="text-button" type="button">换个问题 <span aria-hidden="true">↗</span></button>
@@ -58,8 +60,9 @@
             <label class="field-label" for="answer">你的回答</label>
             <span class="helper-text">先说出来，再看转写</span>
           </div>
-          <textarea id="answer" rows="5" lang="en" spellcheck="false" placeholder="按下“开始练习”说英语，也可以直接在这里输入……" aria-describedby="mic-help"></textarea>
+          <textarea id="answer" rows="5" lang="en" spellcheck="false" placeholder="按下“开始练习”说英语，也可以直接在这里输入……" aria-describedby="mic-help data-safety-note"></textarea>
           <p id="mic-help" class="helper-text mic-help">使用浏览器语音识别；若浏览器不支持或不想授权麦克风，也可以直接输入。部分浏览器会将音频交由其识别服务处理，详见<a href="privacy.html">隐私说明</a>。</p>
+          <p id="data-safety-note" class="helper-text data-safety-note">财务练习请使用虚构或脱敏信息；不要输入公司、客户或个人机密数据。</p>
           <div class="button-row">
             <button id="start-practice" class="primary-button" type="button" aria-pressed="false"><span aria-hidden="true">●</span> 开始练习</button>
             <button id="stop-practice" class="secondary-button" type="button" disabled>结束录音</button>

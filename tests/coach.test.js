@@ -25,3 +25,17 @@ test("chooses a different question when several are available", () => {
   assert.equal(getNextPromptIndex(3, 1, () => 0), 0);
   assert.equal(getNextPromptIndex(1, 0, () => 0.8), 0);
 });
+
+test("provides finance business-partnering practice with structures and sample answers", () => {
+  const finance = getPracticeSet("finance");
+  assert.match(finance.label, /FINANCE/);
+  assert.equal(finance.prompts.length, 6);
+  for (const prompt of finance.prompts) {
+    assert.ok(prompt.question.length > 20);
+    assert.ok(prompt.keywords.length >= 3);
+    assert.ok(prompt.structure.length > 10);
+    assert.ok(prompt.sample.length > 80);
+  }
+  assert.match(finance.prompts.map(({ question }) => question).join(" "), /forecast/i);
+  assert.match(finance.prompts.map(({ question }) => question).join(" "), /cash flow/i);
+});

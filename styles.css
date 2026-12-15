@@ -39,6 +39,7 @@ h1 span { color: var(--teal); }
 .prompt-meta { display: flex; align-items: center; gap: 8px; font-size: 9px; color: #60756c; }
 .prompt-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
 .prompt-text { position: relative; z-index: 1; min-height: 57px; margin: 14px 0 17px; color: #1c3e3a; font: 500 clamp(20px, 4vw, 25px)/1.42 Georgia, "Times New Roman", serif; letter-spacing: -.02em; }
+.speaking-tip { position: relative; z-index: 1; margin: -2px 0 16px; padding: 9px 11px; color: #49685f; background: rgba(255,255,255,.72); border-radius: 8px; font-size: 12px; line-height: 1.6; }
 .prompt-actions { display: flex; gap: 19px; }
 .text-button, .sample-button, .quiet-button { padding: 0; color: var(--teal); background: none; border: 0; font-size: 12px; font-weight: 680; }
 .text-button:hover, .sample-button:hover, .quiet-button:hover { color: var(--teal-dark); text-decoration: underline; }
@@ -48,6 +49,7 @@ h1 span { color: var(--teal); }
 textarea { display: block; width: 100%; min-height: 128px; resize: vertical; padding: 14px 15px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; line-height: 1.65; font-size: 14px; }
 textarea::placeholder { color: #707875; }
 .mic-help { margin: 8px 0 0; line-height: 1.5; }
+.data-safety-note { margin: 6px 0 0; line-height: 1.5; }
 .button-row { display: flex; align-items: center; gap: 9px; margin-top: 15px; }
 .primary-button, .secondary-button, .review-button { min-height: 43px; padding: 0 16px; border-radius: 10px; font-size: 13px; font-weight: 730; transition: transform .15s ease, background .15s ease; }
 .primary-button { color: white; background: var(--teal); border: 1px solid var(--teal); box-shadow: 0 5px 13px rgba(20, 122, 112, .14); }

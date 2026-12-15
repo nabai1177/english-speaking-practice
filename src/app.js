@@ -7,7 +7,8 @@ const els = {
   speak: $("#speak-prompt"), next: $("#next-prompt"), status: $("#voice-status"), interim: $("#interim"),
   review: $("#review-answer"), feedback: $("#feedback"), wordCount: $("#word-count"),
   keywordCount: $("#keyword-count"), fillerCount: $("#filler-count"), feedbackMessage: $("#feedback-message"),
-  sampleToggle: $("#sample-toggle"), samplePanel: $("#sample-panel"), sampleText: $("#sample-text")
+  sampleToggle: $("#sample-toggle"), samplePanel: $("#sample-panel"), sampleText: $("#sample-text"),
+  speakingTip: $("#speaking-tip")
 };
 
 let promptIndex = 0;
@@ -38,6 +39,8 @@ function renderPrompt() {
   const prompt = currentPrompt();
   els.promptCategory.textContent = set.label;
   els.promptText.textContent = prompt.question;
+  els.speakingTip.hidden = !prompt.structure;
+  els.speakingTip.textContent = prompt.structure ? `表达结构：${prompt.structure}` : "";
   els.sampleText.textContent = prompt.sample;
   els.feedback.hidden = true;
   els.samplePanel.hidden = true;
