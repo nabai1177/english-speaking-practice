@@ -59,9 +59,9 @@
             <span class="helper-text">先说出来，再看转写</span>
           </div>
           <textarea id="answer" rows="5" lang="en" spellcheck="false" placeholder="按下“开始练习”说英语，也可以直接在这里输入……" aria-describedby="mic-help"></textarea>
-          <p id="mic-help" class="helper-text mic-help">使用浏览器语音识别；若浏览器不支持或不想授权麦克风，也可以直接输入。</p>
+          <p id="mic-help" class="helper-text mic-help">使用浏览器语音识别；若浏览器不支持或不想授权麦克风，也可以直接输入。部分浏览器会将音频交由其识别服务处理，详见<a href="privacy.html">隐私说明</a>。</p>
           <div class="button-row">
-            <button id="start-practice" class="primary-button" type="button"><span aria-hidden="true">●</span> 开始练习</button>
+            <button id="start-practice" class="primary-button" type="button" aria-pressed="false"><span aria-hidden="true">●</span> 开始练习</button>
             <button id="stop-practice" class="secondary-button" type="button" disabled>结束录音</button>
             <button id="clear-answer" class="quiet-button" type="button">清空</button>
           </div>
@@ -79,9 +79,9 @@
           <p id="sample-text" class="sample-text" lang="en"></p>
         </div>
 
-        <section id="feedback" class="feedback-panel" aria-labelledby="feedback-title" hidden>
+        <section id="feedback" class="feedback-panel" aria-labelledby="feedback-title" aria-live="polite" hidden>
           <div class="feedback-topline"><span class="feedback-check" aria-hidden="true">✓</span><span>练习完成</span></div>
-          <h3 id="feedback-title">你的表达小结</h3>
+          <h3 id="feedback-title" tabindex="-1">你的表达小结</h3>
           <div class="stats-grid">
             <div class="stat"><strong id="word-count">0</strong><span>词数</span></div>
             <div class="stat"><strong id="keyword-count">0/0</strong><span>提示词覆盖</span></div>
@@ -93,8 +93,8 @@
       </section>
 
       <footer class="page-footer">
-        <span>练习记录只留在当前页面。</span>
-        <a href="PRIVACY.md">隐私说明</a>
+        <span>文本不会由 SpeakMate 上传；浏览器语音服务可能处理音频。</span>
+        <a href="privacy.html">隐私说明</a>
       </footer>
     </main>
   </body>

@@ -12,10 +12,26 @@ const els = {
 
 let promptIndex = 0;
 let recognition = null;
-let active = false;
+let session = null;
+let nextSessionId = 0;
 
 function currentSet() { return getPracticeSet(els.scenario.value); }
 function currentPrompt() { return currentSet().prompts[promptIndex]; }
+
+function updateControls() {
+  const busy = Boolean(session);
+  const listening = session?.phase === "listening";
+  els.start.disabled = busy;
+  els.start.setAttribute("aria-pressed", String(listening));
+  els.stop.disabled = !listening;
+  els.review.disabled = busy;
+}
+
+function setRecordingState(isRecording, statusMessage) {
+  if (session) session.phase = isRecording ? "listening" : session.phase;
+  updateControls();
+  if (statusMessage !== undefined) els.status.textContent = statusMessage;
+}
 
 function renderPrompt() {
   const set = currentSet();
@@ -32,44 +48,75 @@ function renderPrompt() {
   els.answer.value = "";
 }
 
-function stopListening() {
-  if (recognition && active) recognition.stop();
+function finishSession(endedSession) {
+  if (session !== endedSession) return;
+  session = null;
+  recognition = null;
+  updateControls();
+  els.interim.textContent = "";
+  if (endedSession.discard || endedSession.errorMessage) return;
+  els.status.textContent = "录音已结束。你可以编辑转写内容，或查看练习反馈。";
+}
+
+function stopListening({ discardResults = false } = {}) {
+  const current = session;
+  if (!current) return;
+  if (discardResults) {
+    current.discard = true;
+    current.phase = "discarding";
+  } else if (current.phase === "listening") {
+    current.phase = "stopping";
+    els.status.textContent = "正在结束录音……";
+  }
+  updateControls();
+  try {
+    current.recognition.stop();
+  } catch {
+    // A stop call can race with the browser's own end event. Keep the session
+    // busy until onend, so a new session can never overlap this one.
+  }
 }
 
 function makeRecognizer() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) return null;
-  const instance = new SpeechRecognition();
-  instance.lang = "en-US";
-  instance.continuous = true;
-  instance.interimResults = true;
-  return instance;
+  try {
+    const instance = new SpeechRecognition();
+    instance.lang = "en-US";
+    instance.continuous = true;
+    instance.interimResults = true;
+    return instance;
+  } catch {
+    return null;
+  }
 }
 
 function startListening() {
-  if (!recognition) {
+  if (session) return;
+  const instance = makeRecognizer();
+  if (!instance) {
     els.status.textContent = "当前浏览器没有语音识别功能。你可以直接在上方输入回答。";
     return;
   }
-  if (active) return;
-  els.interim.textContent = "";
-  try {
-    recognition.start();
-    active = true;
-    els.start.disabled = true;
-    els.stop.disabled = false;
-    els.status.textContent = "正在听你说英语……";
-  } catch {
-    els.status.textContent = "语音识别暂时无法启动，请稍后再试，或直接输入回答。";
-  }
-}
 
-recognition = makeRecognizer();
-if (recognition) {
-  recognition.onresult = (event) => {
+  const current = {
+    id: ++nextSessionId,
+    recognition: instance,
+    phase: "starting",
+    discard: false,
+    errorMessage: ""
+  };
+  session = current;
+  recognition = instance;
+  els.interim.textContent = "";
+  updateControls();
+
+  instance.onresult = (event) => {
+    if (session !== current || current.discard || current.errorMessage) return;
     let finalText = "";
     let interimText = "";
-    for (let i = event.resultIndex; i < event.results.length; i += 1) {
+    const firstIndex = Number.isInteger(event.resultIndex) ? event.resultIndex : 0;
+    for (let i = firstIndex; i < event.results.length; i += 1) {
       const item = event.results[i];
       if (item.isFinal) finalText += `${item[0].transcript} `;
       else interimText += item[0].transcript;
@@ -77,42 +124,68 @@ if (recognition) {
     if (finalText.trim()) els.answer.value = `${els.answer.value.trim()} ${finalText.trim()}`.trim();
     els.interim.textContent = interimText ? `识别中：${interimText}` : "";
   };
-  recognition.onerror = (event) => {
+
+  instance.onerror = (event) => {
+    if (session !== current) return;
     const messages = {
       "not-allowed": "麦克风权限未开启。请在浏览器地址栏旁的设置中允许麦克风，或直接输入回答。",
       "service-not-allowed": "浏览器语音服务不可用；你仍可以直接输入回答。",
       "no-speech": "没有检测到语音。可以再试一次，或直接输入回答。",
       "audio-capture": "没有找到可用的麦克风。",
-      "network": "浏览器语音识别服务连接失败；你仍可以直接输入回答。"
+      "network": "浏览器语音识别服务连接失败；你仍可以直接输入回答。",
+      "aborted": "录音已取消。你可以重新开始，或直接输入回答。"
     };
-    els.status.textContent = messages[event.error] ?? "语音识别遇到问题，你可以直接输入回答。";
-  };
-  recognition.onend = () => {
-    active = false;
-    els.start.disabled = false;
-    els.stop.disabled = true;
+    current.errorMessage = messages[event.error] ?? "语音识别遇到问题，你可以直接输入回答。";
+    current.phase = "error";
+    current.discard = true;
     els.interim.textContent = "";
-    if (els.status.textContent === "正在听你说英语……") els.status.textContent = "录音已结束。你可以编辑转写内容，或查看练习反馈。";
+    els.status.textContent = current.errorMessage;
+    updateControls();
   };
+
+  instance.onend = () => finishSession(current);
+
+  try {
+    instance.start();
+    if (session === current && current.phase === "starting") {
+      current.phase = "listening";
+      setRecordingState(true, "正在听你说英语……");
+    }
+  } catch {
+    if (session === current) {
+      current.errorMessage = "语音识别暂时无法启动，请稍后再试，或直接输入回答。";
+      current.phase = "error";
+      current.discard = true;
+      session = null;
+      recognition = null;
+      updateControls();
+      els.status.textContent = current.errorMessage;
+    }
+  }
 }
 
-els.scenario.addEventListener("change", () => { stopListening(); promptIndex = 0; renderPrompt(); });
+els.scenario.addEventListener("change", () => {
+  stopListening({ discardResults: true });
+  promptIndex = 0;
+  renderPrompt();
+});
 els.next.addEventListener("click", () => {
-  stopListening();
+  stopListening({ discardResults: true });
   const prompts = currentSet().prompts;
   promptIndex = getNextPromptIndex(prompts.length, promptIndex);
   renderPrompt();
 });
 els.start.addEventListener("click", startListening);
-els.stop.addEventListener("click", stopListening);
+els.stop.addEventListener("click", () => stopListening());
 els.clear.addEventListener("click", () => {
-  stopListening();
+  stopListening({ discardResults: true });
   els.answer.value = "";
   els.status.textContent = "回答已清空。";
   els.feedback.hidden = true;
 });
 els.speak.addEventListener("click", () => {
-  if (!("speechSynthesis" in window)) {
+  const SpeechSynthesisUtterance = window.SpeechSynthesisUtterance;
+  if (!("speechSynthesis" in window) || !SpeechSynthesisUtterance) {
     els.status.textContent = "当前浏览器不支持语音朗读，请直接阅读题目。";
     return;
   }
@@ -123,7 +196,6 @@ els.speak.addEventListener("click", () => {
   window.speechSynthesis.speak(utterance);
 });
 els.review.addEventListener("click", () => {
-  stopListening();
   const answer = els.answer.value.trim();
   if (!answer) {
     els.status.textContent = "先说一段或输入回答，再来看看练习反馈。";
@@ -136,6 +208,7 @@ els.review.addEventListener("click", () => {
   els.fillerCount.textContent = String(result.fillerCount);
   els.feedbackMessage.textContent = result.message;
   els.feedback.hidden = false;
+  $("#feedback-title").focus({ preventScroll: true });
   els.feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 els.sampleToggle.addEventListener("click", () => {
@@ -146,3 +219,4 @@ els.sampleToggle.addEventListener("click", () => {
 });
 
 renderPrompt();
+updateControls();
